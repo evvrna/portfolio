@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gaming & Esports Academy Portal — Afrina's Portfolio</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/project.css" />
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-follower" id="cursorFollower"></div>
+<nav class="nav" id="nav">
+  <a href="index.html" class="nav__logo">AS.</a>
+  <ul class="nav__links">
+    <li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li>
+    <li><a href="projects.html" class="active">Projects</a></li><li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+<script>
+  window.addEventListener('scroll',()=>{document.getElementById('nav').classList.toggle('scrolled',window.scrollY>60);});
+  const cursor=document.getElementById('cursor'),follower=document.getElementById('cursorFollower');
+  let mX=0,mY=0,fX=0,fY=0;
+  document.addEventListener('mousemove',e=>{mX=e.clientX;mY=e.clientY;if(cursor){cursor.style.left=mX+'px';cursor.style.top=mY+'px';}});
+  function af(){fX+=(mX-fX)*0.12;fY+=(mY-fY)*0.12;if(follower){follower.style.left=fX+'px';follower.style.top=fY+'px';}requestAnimationFrame(af);}af();
+  document.addEventListener('DOMContentLoaded',()=>{const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');}),{threshold:0.1});document.querySelectorAll('.reveal').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<window.innerHeight){el.classList.add('visible');}else{obs.observe(el);}});});
+</script>
+
+<section class="project-details">
+  <div class="project-hero reveal">
+    <p class="project-details__eyebrow">Web Application · 2025</p>
+    <h1 class="project-details__title">Gaming &amp; Esports Academy Portal</h1>
+    <p class="project-details__intro">A web-based esports learning platform developed to provide coaching services, game-specific courses, subscription management, skill tracking, and interactive learning experiences in a centralized system.</p>
+    <div class="project-details__tech">
+      <span>HTML</span><span>CSS</span><span>JavaScript</span><span>PHP</span><span>MySQL</span><span>Responsive UI</span>
+    </div>
+  </div>
+
+  <div class="project-gallery-slider">
+    <div class="slider" id="slider">
+      <div class="slide active"><img src="assets/images/esport1.png"></div>
+      <div class="slide"><img src="assets/images/esport2.png"></div>
+      <div class="slide"><img src="assets/images/esport3.png"></div>
+      <div class="slide"><img src="assets/images/esport4.png"></div>
+      <div class="slide"><img src="assets/images/esport5.png"></div>
+      <div class="slide"><img src="assets/images/esport11.png"></div>
+      <div class="slide"><img src="assets/images/esport6.png"></div>
+      <div class="slide"><img src="assets/images/esport7.png"></div>
+      <div class="slide"><img src="assets/images/esport8.png"></div>
+      <div class="slide"><img src="assets/images/esport9.png"></div>
+      <div class="slide"><img src="assets/images/esport10.png"></div>
+    </div>
+    <button class="slider-btn prev" id="prev">&#10094;</button>
+    <button class="slider-btn next" id="next">&#10095;</button>
+    <div class="dots" id="dots"></div>
+  </div>
+
+  <div class="project-content">
+    <div class="project-section">
+      <h2>Project Overview</h2>
+      <p>The Gaming &amp; Esports Academy Learning Portal is a web-based Learning Management System (LMS) developed to support gamers and aspiring esports athletes through structured online learning. The platform provides coaching services, game-specific courses, subscription plans, skill tracking, and mock payment features within a centralized digital environment.</p>
+      <p>The system also includes role-based access for administrators to manage students, registrations, payments, and course content efficiently while providing users with an interactive and responsive learning experience.</p>
+    </div>
+    <div class="project-section">
+      <h2>Key Features</h2>
+      <ul>
+        <li>Multiple subscription plans including Free, Basic, and Pro with different access levels and coaching features.</li>
+        <li>Secure user authentication and role-based access control for account and data protection.</li>
+        <li>Flexible coaching and learning experience with selectable games, courses, and coaching sessions.</li>
+        <li>Mock payment integration supporting multiple payment method options for subscription management.</li>
+        <li>Skill progress tracking and student activity management within the learning portal.</li>
+        <li>Responsive modern interface optimized for desktop and mobile devices.</li>
+      </ul>
+    </div>
+    <div class="project-section">
+      <h2>My Contribution</h2>
+      <p>In this group project, I contributed mainly to the frontend development and user interface design. I developed the Home and About pages, designed several responsive UI sections, implemented the subscription interface, and created a mock payment flow for user interaction demonstration purposes. I also collaborated with team members during system integration and interface refinement.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <span class="footer__copy">&copy; 2026 Afrina Saini. All rights reserved.</span>
+  <span class="footer__logo">AS.</span>
+</footer>
+
+<script>
+(function(){
+  const slides=document.querySelectorAll(".slide"),dotsContainer=document.getElementById("dots"),prevBtn=document.getElementById("prev"),nextBtn=document.getElementById("next");
+  let current=0,autoSlide;
+  slides.forEach((_,i)=>{const dot=document.createElement("span");dot.classList.add("dot");if(i===0)dot.classList.add("active");dot.addEventListener("click",()=>{current=i;update();restart();});dotsContainer.appendChild(dot);});
+  const dots=document.querySelectorAll(".dot");
+  function update(){slides.forEach((s,i)=>s.classList.toggle("active",i===current));dots.forEach((d,i)=>d.classList.toggle("active",i===current));}
+  function next(){current=(current+1)%slides.length;update();}
+  function prev(){current=(current-1+slides.length)%slides.length;update();}
+  nextBtn.addEventListener("click",()=>{next();restart();});prevBtn.addEventListener("click",()=>{prev();restart();});
+  function start(){autoSlide=setInterval(next,5000);}function restart(){clearInterval(autoSlide);start();}start();
+  let sX=0;const sliderEl=document.getElementById("slider");
+  sliderEl.addEventListener("touchstart",e=>{sX=e.touches[0].clientX;});
+  sliderEl.addEventListener("touchend",e=>{const eX=e.changedTouches[0].clientX;if(sX-eX>50)next();else if(eX-sX>50)prev();restart();});
+})();
+</script>
+</body>
+</html>

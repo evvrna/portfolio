@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects — Afrina's Portfolio</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .project-card[data-type="mobile"] .project-card__image {
+      aspect-ratio: 9 / 16;
+      max-height: 480px;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      background: #111;
+    }
+    .project-card[data-type="mobile"] .project-card__image img {
+      width: auto;
+      height: 100%;
+      max-width: 100%;
+      object-fit: contain;
+      object-position: top center;
+    }
+  </style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-follower" id="cursorFollower"></div>
+
+<nav class="nav" id="nav">
+  <a href="index.html" class="nav__logo">AS.</a>
+  <ul class="nav__links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="projects.html" class="active">Projects</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<script>
+  window.addEventListener('scroll', () => {
+    document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 60);
+  });
+  const cursor = document.getElementById('cursor');
+  const follower = document.getElementById('cursorFollower');
+  let mouseX = 0, mouseY = 0, followerX = 0, followerY = 0;
+  document.addEventListener('mousemove', e => {
+    mouseX = e.clientX; mouseY = e.clientY;
+    if (cursor) { cursor.style.left = mouseX + 'px'; cursor.style.top = mouseY + 'px'; }
+  });
+  function animateFollower() {
+    followerX += (mouseX - followerX) * 0.12;
+    followerY += (mouseY - followerY) * 0.12;
+    if (follower) { follower.style.left = followerX + 'px'; follower.style.top = followerY + 'px'; }
+    requestAnimationFrame(animateFollower);
+  }
+  animateFollower();
+  document.addEventListener('DOMContentLoaded', () => {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight) { el.classList.add('visible'); } else { observer.observe(el); }
+    });
+  });
+</script>
+
+<section class="section" style="padding-top: 10rem;">
+  <div class="section__header reveal">
+    <p class="section__eyebrow">Portfolio</p>
+    <h2>Projects</h2>
+    <span class="line"></span>
+  </div>
+
+  <div class="projects__grid">
+
+    <article class="project-card project-card--featured reveal reveal-delay-1" id="ar-merch">
+      <div class="project-card__image">
+        <img src="assets/images/project1.png" alt="AR-Merch Studio" />
+      </div>
+      <div class="project-card__body">
+        <p class="project-card__tag">Web AR System · 2026</p>
+        <h3 class="project-card__title">AR-Merch Studio</h3>
+        <p class="project-card__desc">A web-based augmented reality system that enables users to visualize merchandise designs in real-world environments. Features AR preview, rotation, scaling, and customize — assisted by AI-powered design tools.</p>
+        <div class="project-card__tech">
+          <span class="tech-tag">HTML/CSS/JS</span><span class="tech-tag">Three.js</span><span class="tech-tag">A-Frame</span><span class="tech-tag">WebAR</span><span class="tech-tag">PHP</span><span class="tech-tag">MySQL</span>
+        </div>
+        <a href="project-ar-merch.html" class="project-card__link">View Project</a>
+      </div>
+    </article>
+
+    <article class="project-card project-card--side reveal reveal-delay-2">
+      <div class="project-card__image">
+        <img src="assets/images/project2.png" alt="Gaming & Esports Academy Portal" />
+      </div>
+      <div class="project-card__body">
+        <p class="project-card__tag">Web App · 2025</p>
+        <h3 class="project-card__title">Gaming &amp; Esports Academy Portal</h3>
+        <p class="project-card__desc">A web-based LMS that centralizes eSports training, coaching, and skill tracking to solve unstructured learning and lack of organized development for gamers.</p>
+        <div class="project-card__tech">
+          <span class="tech-tag">MySQL</span><span class="tech-tag">JavaScript</span><span class="tech-tag">PHP</span>
+        </div>
+        <a href="project-esports.html" class="project-card__link">View Project</a>
+      </div>
+    </article>
+
+    <article class="project-card project-card--wide reveal reveal-delay-1">
+      <div class="project-card__image">
+        <img src="assets/images/project3.jpg" alt="Train Booking System" />
+      </div>
+      <div class="project-card__body">
+        <p class="project-card__tag">Web App · 2025</p>
+        <h3 class="project-card__title">Fast &amp; Furious Train Ticket System</h3>
+        <p class="project-card__desc">An automated enterprise web application designed to simplify and streamline train ticket bookings, schedule checking, and reservation tracking for passengers and system administrators.</p>
+        <div class="project-card__tech">
+          <span class="tech-tag">JSP &amp; Servlets</span><span class="tech-tag">MySQL Database</span><span class="tech-tag">CRUD Operations</span>
+        </div>
+        <a href="project-train.html" class="project-card__link">View Project</a>
+      </div>
+    </article>
+
+    <article class="project-card project-card--wide reveal reveal-delay-2" data-type="mobile">
+      <div class="project-card__image">
+        <img src="assets/images/project4.jpg" alt="Hikely Hiking Safety App" />
+      </div>
+      <div class="project-card__body">
+        <p class="project-card__tag">Mobile App · 2025</p>
+        <h3 class="project-card__title">Hikely: Hiking Safety App</h3>
+        <p class="project-card__desc">Hikely is an Android-based hiking safety app that provides GPS tracking, interactive maps, and hazard visualization for hikers. It improves safety by enabling real-time location sharing, server-based monitoring, and crowd-supported trail information.</p>
+        <div class="project-card__tech">
+          <span class="tech-tag">Android Studio</span><span class="tech-tag">Java</span>
+        </div>
+        <a href="project-hikely.html" class="project-card__link">View Project</a>
+      </div>
+    </article>
+
+    <article class="project-card project-card--wide reveal reveal-delay-1" data-type="mobile">
+      <div class="project-card__image">
+        <img src="assets/images/project5.jpg" alt="Zakat Calculator" />
+      </div>
+      <div class="project-card__body">
+        <p class="project-card__tag">Mobile App · 2025</p>
+        <h3 class="project-card__title">Zakat Calculator</h3>
+        <p class="project-card__desc">A mobile-based Zakat calculator that helps Muslims determine their gold zakat obligations accurately based on whether the gold is worn or kept as savings — featuring a clean and guided user experience.</p>
+        <div class="project-card__tech">
+          <span class="tech-tag">Android Studio</span><span class="tech-tag">Java</span>
+        </div>
+        <a href="project-zakat.html" class="project-card__link">View Project</a>
+      </div>
+    </article>
+
+    <article class="project-card project-card--wide reveal reveal-delay-1">
+      <div class="project-card__image">
+        <img src="assets/images/project6.png" alt="CineFusion" />
+      </div>
+      <div class="project-card__body">
+        <p class="project-card__tag">API · 2025</p>
+        <h3 class="project-card__title">CineFusion: Personalized Movie &amp; Streaming Recommendation Hub</h3>
+        <p class="project-card__desc">An automated enterprise web application designed to simplify and streamline personalized movie and streaming recommendations for users.</p>
+        <div class="project-card__tech">
+          <span class="tech-tag">PHP</span><span class="tech-tag">MySQL</span><span class="tech-tag">REST API</span><span class="tech-tag">Postman</span><span class="tech-tag">TMDB API</span>
+        </div>
+        <a href="project-cinema.html" class="project-card__link">View Project</a>
+      </div>
+    </article>
+
+    <article class="project-card project-card--wide reveal reveal-delay-1">
+      <div class="project-card__image">
+        <img src="assets/images/project7.png" alt="Noire" />
+      </div>
+      <div class="project-card__body">
+        <p class="project-card__tag">WIX · 2025</p>
+        <h3 class="project-card__title">UI Noire Ecommerce (Wix)</h3>
+        <p class="project-card__desc">A modern e-commerce website design focused on clean visuals and user-friendly shopping experience.</p>
+        <div class="project-card__tech">
+          <span class="tech-tag">UI</span><span class="tech-tag">WIX</span><span class="tech-tag">Ecommerce</span><span class="tech-tag">Adobe Photoshop</span><span class="tech-tag">Canva</span>
+        </div>
+        <a href="project-noire.html" class="project-card__link">View Project</a>
+      </div>
+    </article>
+
+    <article class="project-card project-card--wide reveal reveal-delay-1" data-type="mobile">
+      <div class="project-card__image">
+        <img src="assets/images/project8.png" alt="EZPass Roads" />
+      </div>
+      <div class="project-card__body">
+        <p class="project-card__tag">FIGMA · 2025</p>
+        <h3 class="project-card__title">EZPass Roads UI (Figma)</h3>
+        <p class="project-card__desc">A smart toll system UI/UX design focused on improving road user experience and traffic efficiency.</p>
+        <div class="project-card__tech">
+          <span class="tech-tag">Figma</span><span class="tech-tag">UI/UX Design</span><span class="tech-tag">Human Computer Interaction (HCI)</span>
+        </div>
+        <a href="project-ezpass.html" class="project-card__link">View Project</a>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<footer class="footer">
+  <span class="footer__copy">&copy; 2026 Afrina Saini. All rights reserved.</span>
+  <span class="footer__logo">AS.</span>
+</footer>
+
+</body>
+</html>

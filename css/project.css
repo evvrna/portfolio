@@ -1,0 +1,207 @@
+/* ================= PROJECT PAGE FIX ================= */
+
+.project-details{
+    width: 90%;
+    max-width: 1100px;
+    margin: auto;
+    padding: 10rem 0 6rem;
+}
+
+/* HERO spacing */
+.project-hero{
+    margin-bottom: 5rem;
+}
+
+.project-details__eyebrow{
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+}
+
+.project-details__title{
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    margin-bottom: 1.5rem;
+}
+
+.project-details__intro{
+    max-width: 800px;
+    line-height: 1.8;
+    color: var(--mid);
+    margin-bottom: 2rem;
+}
+
+/* TECH TAGS */
+.project-details__tech{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+}
+
+.project-details__tech span{
+    font-size: 0.7rem;
+    padding: 0.4rem 1rem;
+    border: 1px solid var(--light);
+    border-radius: 999px;
+    letter-spacing: 0.1em;
+}
+
+/* SECTION */
+.project-content{
+    margin-top: 5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+}
+
+.project-section h2{
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+.project-section p,
+.project-section li{
+    color: var(--mid);
+    line-height: 1.9;
+}
+
+/* LIST FIX */
+.project-section ul{
+    padding-left: 1.2rem;
+}
+
+/* ================= SLIDER (NEW MODERN FADE) ================= */
+
+.project-gallery-slider{
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    margin: 4rem 0;
+    border: 1px solid var(--light);
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+/* slider wrapper */
+.slider{
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+/* each slide */
+.slide{
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.8s ease-in-out;
+    pointer-events: none;
+}
+
+.slide.active{
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* image styling */
+.slide img{
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #000;
+}
+
+/* hover effect */
+.slide img:hover{
+    filter: grayscale(0%);
+    transform: scale(1.02);
+    transition: 0.4s;
+}
+
+/* DOTS */
+.dots{
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+}
+
+.dot{
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.4);
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.dot.active{
+    background: var(--gold);
+    transform: scale(1.2);
+}
+
+/* ARROWS */
+.slider-btn{
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 48px;
+    height: 48px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.45);
+    color: #fff;
+    font-size: 1.5rem;
+    cursor: pointer;
+    z-index: 20;
+    transition: 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.slider-btn:hover{
+    background: rgba(0,0,0,0.7);
+}
+
+.prev{
+    left: 20px;
+}
+
+.next{
+    right: 20px;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+
+    .slider-btn{
+        width: 40px;
+        height: 40px;
+        font-size: 1.2rem;
+    }
+
+    .prev{
+        left: 10px;
+    }
+
+    .next{
+        right: 10px;
+    }
+}
+
+.fyp-badge {
+    display: inline-block;
+    padding: 6px 14px;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #ffffff;
+    background: linear-gradient(135deg, #e77a8e, #f6a6b4);
+    border-radius: 999px;
+    box-shadow: 0 6px 18px rgba(255, 77, 110, 0.186);
+    margin-bottom: 12px;
+    font-weight: 500;
+}
+

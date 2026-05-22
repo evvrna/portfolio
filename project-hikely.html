@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hikely — Afrina's Portfolio</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/project.css" />
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-follower" id="cursorFollower"></div>
+<nav class="nav" id="nav">
+  <a href="index.html" class="nav__logo">AS.</a>
+  <ul class="nav__links">
+    <li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li>
+    <li><a href="projects.html" class="active">Projects</a></li><li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+<script>
+  window.addEventListener('scroll',()=>{document.getElementById('nav').classList.toggle('scrolled',window.scrollY>60);});
+  const cursor=document.getElementById('cursor'),follower=document.getElementById('cursorFollower');
+  let mX=0,mY=0,fX=0,fY=0;
+  document.addEventListener('mousemove',e=>{mX=e.clientX;mY=e.clientY;if(cursor){cursor.style.left=mX+'px';cursor.style.top=mY+'px';}});
+  function af(){fX+=(mX-fX)*0.12;fY+=(mY-fY)*0.12;if(follower){follower.style.left=fX+'px';follower.style.top=fY+'px';}requestAnimationFrame(af);}af();
+  document.addEventListener('DOMContentLoaded',()=>{const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');}),{threshold:0.1});document.querySelectorAll('.reveal').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<window.innerHeight){el.classList.add('visible');}else{obs.observe(el);}});});
+</script>
+
+<section class="project-details">
+  <div class="project-hero reveal">
+    <p class="project-details__eyebrow">Mobile Application · 2025</p>
+    <h1 class="project-details__title">Hikely: Hiking Safety App</h1>
+    <p>Hikely is an Android-based mobile application designed to improve hiking safety using GPS tracking, interactive maps, and real-time hazard visualization.</p>
+    <div class="project-details__tech">
+      <span>Android Studio</span><span>Google Maps SDK for Android</span><span>GitHub</span><span>GPS / Location Services</span><span>Google Sign-In API</span><span>Server-side Database (PHP/JSON)</span>
+    </div>
+  </div>
+
+  <div class="project-gallery-slider">
+    <div class="slider" id="slider">
+      <div class="slide active"><img src="assets/images/hikely1.jpg"></div>
+      <div class="slide"><img src="assets/images/hikely3.jpg"></div>
+      <div class="slide"><img src="assets/images/hikely2.jpg"></div>
+      <div class="slide"><img src="assets/images/hikely4.jpg"></div>
+      <div class="slide"><img src="assets/images/hikely5.jpg"></div>
+      <div class="slide"><img src="assets/images/hikely6.jpg"></div>
+      <div class="slide"><img src="assets/images/hikely7.jpg"></div>
+      <div class="slide"><img src="assets/images/hikely8.jpg"></div>
+    </div>
+    <button class="slider-btn prev" id="prev">&#10094;</button>
+    <button class="slider-btn next" id="next">&#10095;</button>
+    <div class="dots" id="dots"></div>
+  </div>
+
+  <div class="project-content">
+    <div class="project-section">
+      <h2>Project Overview</h2>
+      <p>Hikely is an Android-based mobile application developed to enhance hiking safety through GPS-based location tracking and interactive map visualization. The application helps hikers navigate outdoor environments more safely by providing real-time location updates, hazard zone awareness, and trail information.</p>
+      <p>The system also supports server-based data sharing, allowing user location data to be transmitted for monitoring and crowd-based safety awareness in hiking areas.</p>
+    </div>
+    <div class="project-section">
+      <h2>Key Features</h2>
+      <ul>
+        <li>Real-time GPS location tracking for user navigation during hiking activities</li>
+        <li>Interactive map visualization showing hiking trails, checkpoints, and hazard zones</li>
+        <li>Automatic GPS data transmission to a remote server for monitoring purposes</li>
+        <li>Location-based safety awareness using map markers and environmental data</li>
+        <li>Mobile-friendly touch interface designed for outdoor usage conditions</li>
+      </ul>
+    </div>
+    <div class="project-section">
+      <h2>My Contribution</h2>
+      <p>Involved in documentation and report writing, as well as implementing user authentication (login and registration) and supporting third-party API integration.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <span class="footer__copy">&copy; 2026 Afrina Saini. All rights reserved.</span>
+  <span class="footer__logo">AS.</span>
+</footer>
+
+<script>
+(function(){
+  const slides=document.querySelectorAll(".slide"),dotsContainer=document.getElementById("dots"),prevBtn=document.getElementById("prev"),nextBtn=document.getElementById("next");
+  let current=0,autoSlide;
+  slides.forEach((_,i)=>{const dot=document.createElement("span");dot.classList.add("dot");if(i===0)dot.classList.add("active");dot.addEventListener("click",()=>{current=i;update();restart();});dotsContainer.appendChild(dot);});
+  const dots=document.querySelectorAll(".dot");
+  function update(){slides.forEach((s,i)=>s.classList.toggle("active",i===current));dots.forEach((d,i)=>d.classList.toggle("active",i===current));}
+  function next(){current=(current+1)%slides.length;update();}
+  function prev(){current=(current-1+slides.length)%slides.length;update();}
+  nextBtn.addEventListener("click",()=>{next();restart();});prevBtn.addEventListener("click",()=>{prev();restart();});
+  function start(){autoSlide=setInterval(next,5000);}function restart(){clearInterval(autoSlide);start();}start();
+  let sX=0;const sliderEl=document.getElementById("slider");
+  sliderEl.addEventListener("touchstart",e=>{sX=e.touches[0].clientX;});
+  sliderEl.addEventListener("touchend",e=>{const eX=e.changedTouches[0].clientX;if(sX-eX>50)next();else if(eX-sX>50)prev();restart();});
+})();
+</script>
+</body>
+</html>

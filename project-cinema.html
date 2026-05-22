@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CineFusion — Afrina's Portfolio</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/project.css" />
+  <style>
+    .project-video-wrapper{position:relative;width:100%;padding-bottom:56.25%;height:0;border-radius:12px;overflow:hidden;box-shadow:0 8px 32px rgba(0,0,0,.15);margin-bottom:12px;}
+    .project-video-wrapper iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:none;border-radius:12px;}
+  </style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-follower" id="cursorFollower"></div>
+<nav class="nav" id="nav">
+  <a href="index.html" class="nav__logo">AS.</a>
+  <ul class="nav__links">
+    <li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li>
+    <li><a href="projects.html" class="active">Projects</a></li><li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+<script>
+  window.addEventListener('scroll',()=>{document.getElementById('nav').classList.toggle('scrolled',window.scrollY>60);});
+  const cursor=document.getElementById('cursor'),follower=document.getElementById('cursorFollower');
+  let mX=0,mY=0,fX=0,fY=0;
+  document.addEventListener('mousemove',e=>{mX=e.clientX;mY=e.clientY;if(cursor){cursor.style.left=mX+'px';cursor.style.top=mY+'px';}});
+  function af(){fX+=(mX-fX)*0.12;fY+=(mY-fY)*0.12;if(follower){follower.style.left=fX+'px';follower.style.top=fY+'px';}requestAnimationFrame(af);}af();
+  document.addEventListener('DOMContentLoaded',()=>{const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');}),{threshold:0.1});document.querySelectorAll('.reveal').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<window.innerHeight){el.classList.add('visible');}else{obs.observe(el);}});});
+</script>
+
+<section class="project-details">
+  <div class="project-hero reveal">
+    <p class="project-details__eyebrow">RESTful Web API · 2026</p>
+    <h1 class="project-details__title">CineFusion: Personalized Movie &amp; Streaming Recommendation Hub</h1>
+    <p class="project-details__intro">A Laravel-based RESTful Web API platform developed to integrate multiple external movie APIs, enabling users to search movies, view detailed information, explore trending content, and manage personalized watchlists within a centralized system.</p>
+    <div class="project-details__tech">
+      <span>Laravel</span><span>PHP</span><span>REST API</span><span>MySQL</span><span>TMDb API</span><span>OMDb API</span><span>Laravel Sanctum</span><span>Postman</span><span>JMeter</span>
+    </div>
+  </div>
+
+  <div class="project-video-wrapper">
+    <iframe src="https://www.youtube.com/embed/lzvDWzRilE0" title="CineFusion Demo" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+  </div>
+
+  <div class="project-content">
+    <div class="project-section">
+      <h2>Project Overview</h2>
+      <p>CineFusion is a Laravel-based RESTful Web API developed as a Service Consumer system that integrates external movie APIs to provide centralized movie discovery and streaming information. The platform allows users to search movies, retrieve detailed movie information, explore trending titles, and manage personal watchlists through secure API endpoints. Instead of storing movie data locally, the system dynamically retrieves real-time information from trusted third-party APIs including TMDb and OMDb. The application also implements secure token-based authentication using Laravel Sanctum to protect user-specific functionalities such as watchlist management.</p>
+    </div>
+    <div class="project-section">
+      <h2>Key Features</h2>
+      <ul>
+        <li>Integration with TMDb API to retrieve trending movies, posters, genres, and popular movie metadata in real time.</li>
+        <li>Movie search and detailed movie information retrieval using OMDb API including plot summaries, ratings, cast, genre, release year, and IMDb details.</li>
+        <li>Secure authentication and token-based authorization using Laravel Sanctum for protected API endpoints.</li>
+        <li>Personalized watchlist management allowing authenticated users to add, view, and remove movies from their saved list.</li>
+        <li>RESTful API architecture using standard HTTP methods such as GET, POST, and DELETE for scalable communication.</li>
+        <li>Functional API testing using Postman and performance testing using Apache JMeter to evaluate system reliability and response performance.</li>
+      </ul>
+    </div>
+    <div class="project-section">
+      <h2>My Contribution</h2>
+      <p>In this group project, I contributed to the backend development and API integration processes. I was involved in implementing RESTful API functionalities, integrating external APIs such as TMDb and OMDb, and assisting with API testing using Postman. I also participated in preparing technical documentation and API endpoint design.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <span class="footer__copy">&copy; 2026 Afrina Saini. All rights reserved.</span>
+  <span class="footer__logo">AS.</span>
+</footer>
+</body>
+</html>

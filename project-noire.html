@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UI Noire Ecommerce — Afrina's Portfolio</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/project.css" />
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-follower" id="cursorFollower"></div>
+<nav class="nav" id="nav">
+  <a href="index.html" class="nav__logo">AS.</a>
+  <ul class="nav__links">
+    <li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li>
+    <li><a href="projects.html" class="active">Projects</a></li><li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+<script>
+  window.addEventListener('scroll',()=>{document.getElementById('nav').classList.toggle('scrolled',window.scrollY>60);});
+  const cursor=document.getElementById('cursor'),follower=document.getElementById('cursorFollower');
+  let mX=0,mY=0,fX=0,fY=0;
+  document.addEventListener('mousemove',e=>{mX=e.clientX;mY=e.clientY;if(cursor){cursor.style.left=mX+'px';cursor.style.top=mY+'px';}});
+  function af(){fX+=(mX-fX)*0.12;fY+=(mY-fY)*0.12;if(follower){follower.style.left=fX+'px';follower.style.top=fY+'px';}requestAnimationFrame(af);}af();
+  document.addEventListener('DOMContentLoaded',()=>{const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');}),{threshold:0.1});document.querySelectorAll('.reveal').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<window.innerHeight){el.classList.add('visible');}else{obs.observe(el);}});});
+</script>
+
+<section class="project-details">
+  <div class="project-hero reveal">
+    <p class="project-details__eyebrow">UI/UX Website Design · 2025</p>
+    <h1 class="project-details__title">UI Noire Ecommerce (Wix)</h1>
+    <p class="project-details__intro">A modern e-commerce website design focused on clean visuals and user-friendly shopping experience.</p>
+    <div class="project-details__tech">
+      <span>Wix</span><span>UI/UX Design</span><span>Web Design</span><span>Branding</span>
+    </div>
+  </div>
+
+  <div style="display:flex;align-items:center;justify-content:center;padding:3rem 0;">
+    <p style="opacity:0.6;font-size:0.9rem;">
+      Live website: <a href="https://nurulizzahbintiidr.wixsite.com/noire" target="_blank" style="color:var(--gold);">View UI Noire Ecommerce (Click Here)</a>
+    </p>
+  </div>
+
+  <div class="project-gallery-slider">
+    <div class="slider" id="slider">
+      <div class="slide active"><img src="assets/images/noire1.png" alt="UI Noire - Home"></div>
+      <div class="slide"><img src="assets/images/noire2.png" alt="UI Noire - Product"></div>
+      <div class="slide"><img src="assets/images/noire3.png" alt="UI Noire - Cart"></div>
+      <div class="slide"><img src="assets/images/noire4.png" alt="UI Noire - Checkout"></div>
+      <div class="slide"><img src="assets/images/noire5.png" alt="UI Noire - Results"></div>
+      <div class="slide"><img src="assets/images/noire6.png" alt="UI Noire - Contact"></div>
+    </div>
+    <button class="slider-btn prev" id="prev">&#10094;</button>
+    <button class="slider-btn next" id="next">&#10095;</button>
+    <div class="dots" id="dots"></div>
+  </div>
+
+  <div class="project-content">
+    <div class="project-section">
+      <h2>Project Overview</h2>
+      <p>A modern e-commerce website design focused on delivering a clean, aesthetic, and user-friendly online shopping experience. The project emphasizes visual branding, smooth navigation, and an engaging interface to showcase products and improve user interaction within a stylish digital storefront.</p>
+    </div>
+    <div class="project-section">
+      <h2>My Contribution</h2>
+      <p>I contributed to the UI design and user experience of the website. The product visuals were designed using Adobe Photoshop and Canva with the help of AI tools to enhance the creative output.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <span class="footer__copy">&copy; 2026 Afrina Saini. All rights reserved.</span>
+  <span class="footer__logo">AS.</span>
+</footer>
+
+<script>
+(function(){
+  const slides=document.querySelectorAll(".slide"),dotsContainer=document.getElementById("dots"),prevBtn=document.getElementById("prev"),nextBtn=document.getElementById("next");
+  let current=0,autoSlide;
+  slides.forEach((_,i)=>{const dot=document.createElement("span");dot.classList.add("dot");if(i===0)dot.classList.add("active");dot.addEventListener("click",()=>{current=i;update();restart();});dotsContainer.appendChild(dot);});
+  const dots=document.querySelectorAll(".dot");
+  function update(){slides.forEach((s,i)=>s.classList.toggle("active",i===current));dots.forEach((d,i)=>d.classList.toggle("active",i===current));}
+  function next(){current=(current+1)%slides.length;update();}
+  function prev(){current=(current-1+slides.length)%slides.length;update();}
+  nextBtn.addEventListener("click",()=>{next();restart();});prevBtn.addEventListener("click",()=>{prev();restart();});
+  function start(){autoSlide=setInterval(next,5000);}function restart(){clearInterval(autoSlide);start();}start();
+  let sX=0;const sliderEl=document.getElementById("slider");
+  sliderEl.addEventListener("touchstart",e=>{sX=e.touches[0].clientX;});
+  sliderEl.addEventListener("touchend",e=>{const eX=e.changedTouches[0].clientX;if(sX-eX>50)next();else if(eX-sX>50)prev();restart();});
+})();
+</script>
+</body>
+</html>

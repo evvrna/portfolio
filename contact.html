@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — Afrina's Portfolio</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-follower" id="cursorFollower"></div>
+
+<nav class="nav" id="nav">
+  <a href="index.html" class="nav__logo">AS.</a>
+  <ul class="nav__links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="contact.html" class="active">Contact</a></li>
+  </ul>
+</nav>
+
+<script>
+  window.addEventListener('scroll', () => {
+    document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 60);
+  });
+  const cursor = document.getElementById('cursor');
+  const follower = document.getElementById('cursorFollower');
+  let mouseX = 0, mouseY = 0, followerX = 0, followerY = 0;
+  document.addEventListener('mousemove', e => {
+    mouseX = e.clientX; mouseY = e.clientY;
+    if (cursor) { cursor.style.left = mouseX + 'px'; cursor.style.top = mouseY + 'px'; }
+  });
+  function animateFollower() {
+    followerX += (mouseX - followerX) * 0.12;
+    followerY += (mouseY - followerY) * 0.12;
+    if (follower) { follower.style.left = followerX + 'px'; follower.style.top = followerY + 'px'; }
+    requestAnimationFrame(animateFollower);
+  }
+  animateFollower();
+  document.addEventListener('DOMContentLoaded', () => {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight) { el.classList.add('visible'); } else { observer.observe(el); }
+    });
+  });
+</script>
+
+<section class="section section--dark" style="min-height: 100vh; display:flex; align-items:center; justify-content:center; padding-top: 10rem;">
+  <div class="contact">
+    <p class="section__eyebrow reveal">Get In Touch</p>
+    <h2 class="reveal reveal-delay-1" style="color: var(--ivory);">Let's Work<br><em style="color: var(--gold);">Together</em></h2>
+    <span class="line line--center reveal reveal-delay-2"></span>
+    <p class="reveal reveal-delay-2">
+      Seeking an internship from <strong style="color:var(--ivory);">7 September – 11 December 2026</strong>. Open to roles in product development, UI/UX design, and interactive digital media within creative and technology-focused teams.
+    </p>
+    <a href="mailto:afrinasaini7@gmail.com" class="contact__email reveal reveal-delay-3">afrinasaini7@gmail.com</a>
+
+    <ul class="contact__social reveal reveal-delay-4">
+      <li><a href="https://www.linkedin.com/in/afrina-saini-7835aa388/" target="_blank">LinkedIn</a></li>
+      <li><a href="https://github.com/evvrna" target="_blank">GitHub</a></li>
+    </ul>
+  </div>
+
+  <div class="contact-form reveal reveal-delay-4">
+    <h3 style="color: var(--ivory); margin-top: 3rem;">Send a Direct Message</h3>
+    <div id="contact-form" class="form">
+      <input type="text" id="name" placeholder="Your Name" required>
+      <input type="email" id="email" placeholder="Your Email" required>
+      <textarea id="message" rows="5" placeholder="Your Message" required></textarea>
+      <button onclick="sendMessage()" class="btn btn--gold">Send Message</button>
+    </div>
+  </div>
+</section>
+
+<footer class="footer" style="background: var(--black); border-top-color: #333;">
+  <span class="footer__copy" style="color: var(--light);">&copy; 2026 Afrina Saini. All rights reserved.</span>
+  <span class="footer__logo" style="color: var(--ivory);">AS.</span>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+<script>
+emailjs.init("2MrIFex2jh2fMJZIH");
+
+function sendMessage() {
+  const name = document.getElementById('name').value;
+  const email = document.getElementById('email').value;
+  const message = document.getElementById('message').value;
+  if (!name || !email || !message) { alert('Please fill in all fields.'); return; }
+  emailjs.send("service_6javf8q", "template_3zxpgm4", { name, email, message })
+    .then(() => { alert("Message sent successfully!"); })
+    .catch((error) => { alert("Failed to send message"); console.log(error); });
+}
+</script>
+
+</body>
+</html>

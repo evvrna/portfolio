@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — Afrina's Portfolio</title>
+  <meta name="description" content="Creative IT portfolio — UI/UX Design & Full-Stack Development" />
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-follower" id="cursorFollower"></div>
+
+<nav class="nav" id="nav">
+  <a href="index.html" class="nav__logo">AS.</a>
+  <ul class="nav__links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="about.html" class="active">About</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<script>
+  window.addEventListener('scroll', () => {
+    document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 60);
+  });
+  const cursor = document.getElementById('cursor');
+  const follower = document.getElementById('cursorFollower');
+  let mouseX = 0, mouseY = 0, followerX = 0, followerY = 0;
+  document.addEventListener('mousemove', e => {
+    mouseX = e.clientX; mouseY = e.clientY;
+    if (cursor) { cursor.style.left = mouseX + 'px'; cursor.style.top = mouseY + 'px'; }
+  });
+  function animateFollower() {
+    followerX += (mouseX - followerX) * 0.12;
+    followerY += (mouseY - followerY) * 0.12;
+    if (follower) { follower.style.left = followerX + 'px'; follower.style.top = followerY + 'px'; }
+    requestAnimationFrame(animateFollower);
+  }
+  animateFollower();
+  document.addEventListener('DOMContentLoaded', () => {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight) { el.classList.add('visible'); } else { observer.observe(el); }
+    });
+  });
+</script>
+
+<section class="section" style="padding-top: 10rem;">
+  <div class="about">
+    <div class="about__image reveal">
+      <div class="about__image-wrap">
+        <img src="assets/images/profile.jpg" alt="Afrina Saini" />
+      </div>
+      <div class="about__accent"></div>
+    </div>
+
+    <div>
+      <p class="section__eyebrow reveal">About Me</p>
+      <h2 class="reveal reveal-delay-1">Crafting Digital<br><em style="font-style:italic; color:var(--gold);">Experiences</em></h2>
+      <span class="line reveal reveal-delay-2"></span>
+
+      <p class="reveal reveal-delay-2">
+        I am a Creative IT undergraduate specializing in UI/UX design and full-stack web development. I build user-centered digital solutions with a strong focus on usability, aesthetics, and emerging technology.
+      </p>
+      <br>
+      <p class="reveal reveal-delay-3">
+        My work spans from designing intuitive interfaces to developing augmented reality systems — including AR-Merch Studio, a web-based AR platform for merchandise visualization powered by AI-assisted tools.
+      </p>
+
+      <div class="about__stats reveal reveal-delay-3">
+        <div>
+          <p class="stat__number">5+</p>
+          <p class="stat__label">Projects Built</p>
+        </div>
+        <div>
+          <p class="stat__number">3+</p>
+          <p class="stat__label">Years Learning</p>
+        </div>
+        <div>
+          <p class="stat__number">AR</p>
+          <p class="stat__label">Specialization</p>
+        </div>
+        <div>
+          <p class="stat__number">∞</p>
+          <p class="stat__label">Curiosity</p>
+        </div>
+      </div>
+
+      <br><br>
+      <div class="reveal reveal-delay-4">
+        <a href="assets/resume.pdf" class="btn" target="_blank">Download CV</a>
+        &nbsp;&nbsp;
+        <a href="contact.html" class="btn btn--gold">Get in Touch</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="line--full"></div>
+<section class="section">
+  <div class="section__header reveal">
+    <p class="section__eyebrow">Expertise</p>
+    <h2>Technical Skills</h2>
+    <span class="line"></span>
+  </div>
+
+  <div class="skills__grid">
+    <div class="skill-card reveal reveal-delay-1">
+      <p class="skill-card__category">Frontend</p>
+      <ul class="skill-card__items">
+        <li>HTML</li><li>CSS</li><li>JavaScript</li>
+      </ul>
+    </div>
+    <div class="skill-card reveal reveal-delay-2">
+      <p class="skill-card__category">Backend</p>
+      <ul class="skill-card__items">
+        <li>PHP</li><li>MySQL</li>
+      </ul>
+    </div>
+    <div class="skill-card reveal reveal-delay-3">
+      <p class="skill-card__category">AR / 3D</p>
+      <ul class="skill-card__items">
+        <li>Three.js</li><li>A-Frame</li><li>WebAR</li>
+      </ul>
+    </div>
+    <div class="skill-card reveal reveal-delay-4">
+      <p class="skill-card__category">Tools &amp; Platforms</p>
+      <ul class="skill-card__items">
+        <li>Figma</li><li>Firebase</li><li>Docker</li><li>XAMPP</li><li>Laragon</li><li>VS Code</li><li>Android Studio</li>
+      </ul>
+    </div>
+    <div class="skill-card reveal reveal-delay-1">
+      <p class="skill-card__category">Programming</p>
+      <ul class="skill-card__items">
+        <li>Python</li><li>Java</li><li>C++</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <span class="footer__copy">&copy; 2026 Afrina Saini. All rights reserved.</span>
+  <span class="footer__logo">AS.</span>
+</footer>
+
+</body>
+</html>

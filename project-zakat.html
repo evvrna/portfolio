@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zakat Calculator — Afrina's Portfolio</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/project.css" />
+  <style>
+    .project-video-wrapper{position:relative;width:100%;padding-bottom:56.25%;height:0;border-radius:12px;overflow:hidden;box-shadow:0 8px 32px rgba(0,0,0,.15);margin-bottom:12px;}
+    .project-video-wrapper iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:none;border-radius:12px;}
+    .project-video-label{text-align:center;font-size:.85rem;opacity:.55;margin-bottom:40px;letter-spacing:.03em;}
+    .project-gallery-slider{height:auto!important;min-height:unset!important;padding-bottom:48px;display:flex;flex-direction:column;align-items:center;}
+    #slider{height:auto!important;min-height:unset!important;width:100%;max-width:360px;margin:0 auto;}
+    .slide{display:none;height:auto!important;min-height:unset!important;}
+    .slide.active{display:block;}
+    .slide img{width:100%;height:auto!important;max-height:none!important;display:block;object-fit:contain;image-rendering:auto;-ms-interpolation-mode:bicubic;filter:none;transform:none;backface-visibility:visible;will-change:auto;border-radius:24px;box-shadow:0 0 0 2px rgba(0,0,0,.08),0 8px 32px rgba(0,0,0,.18);}
+    .dots{position:relative!important;bottom:unset!important;left:unset!important;right:unset!important;transform:none!important;display:flex!important;justify-content:center!important;align-items:center!important;width:100%!important;margin-top:16px;gap:8px;}
+    .slider-btn{top:40%!important;transform:translateY(-50%)!important;}
+    #prev{left:calc(50% - 200px)!important;}#next{right:calc(50% - 200px)!important;}
+    @media(max-width:520px){#prev{left:0!important;}#next{right:0!important;}}
+    .project-screenshots-label{text-align:center;font-size:.9rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;opacity:.45;margin-bottom:16px;}
+  </style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-follower" id="cursorFollower"></div>
+<nav class="nav" id="nav">
+  <a href="index.html" class="nav__logo">AS.</a>
+  <ul class="nav__links">
+    <li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li>
+    <li><a href="projects.html" class="active">Projects</a></li><li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+<script>
+  window.addEventListener('scroll',()=>{document.getElementById('nav').classList.toggle('scrolled',window.scrollY>60);});
+  const cursor=document.getElementById('cursor'),follower=document.getElementById('cursorFollower');
+  let mX=0,mY=0,fX=0,fY=0;
+  document.addEventListener('mousemove',e=>{mX=e.clientX;mY=e.clientY;if(cursor){cursor.style.left=mX+'px';cursor.style.top=mY+'px';}});
+  function af(){fX+=(mX-fX)*0.12;fY+=(mY-fY)*0.12;if(follower){follower.style.left=fX+'px';follower.style.top=fY+'px';}requestAnimationFrame(af);}af();
+  document.addEventListener('DOMContentLoaded',()=>{const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');}),{threshold:0.1});document.querySelectorAll('.reveal').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<window.innerHeight){el.classList.add('visible');}else{obs.observe(el);}});});
+</script>
+
+<section class="project-details">
+  <div class="project-hero reveal">
+    <p class="project-details__eyebrow">Mobile Application · 2025</p>
+    <h1 class="project-details__title">Zakat Calculator</h1>
+    <p class="project-details__intro">A mobile-based Zakat calculator that helps Muslims determine their gold zakat obligations accurately based on whether the gold is worn or kept as saving.</p>
+    <div class="project-details__tech">
+      <span>Android Studio</span><span>Java</span><span>XML</span><span>MySQL</span><span>PHP</span><span>REST API</span>
+    </div>
+  </div>
+
+  <div class="project-video-wrapper">
+    <iframe src="https://www.youtube.com/embed/Azai2N5YdyU" title="Zakat Calculator Demo" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+  </div>
+  <p class="project-video-label">▶ Project demo</p>
+
+  <p class="project-screenshots-label">Screenshots</p>
+  <div class="project-gallery-slider">
+    <div class="slider" id="slider">
+      <div class="slide active"><img src="assets/images/zakat1.jpg" alt="Zakat Calculator - Home"></div>
+      <div class="slide"><img src="assets/images/zakat2.jpg" alt="Zakat Calculator - Calculator"></div>
+      <div class="slide"><img src="assets/images/zakat3.jpg" alt="Zakat Calculator - Results"></div>
+      <div class="slide"><img src="assets/images/zakat4.jpg" alt="Zakat Calculator - Results 2"></div>
+      <div class="slide"><img src="assets/images/zakat5.jpg" alt="Zakat Calculator - Results 3"></div>
+    </div>
+    <button class="slider-btn prev" id="prev">&#10094;</button>
+    <button class="slider-btn next" id="next">&#10095;</button>
+    <div class="dots" id="dots"></div>
+  </div>
+
+  <div class="project-content">
+    <div class="project-section">
+      <h2>Project Overview</h2>
+      <p>A mobile application designed to help users calculate their gold zakat obligations accurately and conveniently. The application focuses on gold zakat calculation based on whether the gold is worn or kept as savings with dedicated calculation logic for each category.</p>
+      <p>The system provides a guided input process and instant results with a clear breakdown of calculations, allowing users to better understand how their zakat amount is determined based on current nisab thresholds.</p>
+    </div>
+    <div class="project-section">
+      <h2>Key Features</h2>
+      <ul>
+        <li>Gold zakat calculator with accurate computation based on current nisab value and user-provided gold amount.</li>
+        <li>Automatic nisab threshold checking to determine zakat eligibility.</li>
+        <li>Step-by-step guided input form for accurate and user-friendly data entry.</li>
+        <li>Instant calculation results with detailed breakdown of zakat computation.</li>
+        <li>Responsive mobile interface optimised for Android users.</li>
+      </ul>
+    </div>
+    <div class="project-section">
+      <h2>My Contribution</h2>
+      <p>I developed the full Zakat Calculator system, including the frontend interface design, calculation logic for gold zakat, nisab threshold integration, and the results display. I also handled the overall project structure, responsive styling, and ensured the calculation outputs were accurate and clearly presented to the user.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <span class="footer__copy">&copy; 2026 Afrina Saini. All rights reserved.</span>
+  <span class="footer__logo">AS.</span>
+</footer>
+
+<script>
+(function(){
+  const slides=document.querySelectorAll(".slide"),dotsContainer=document.getElementById("dots"),prevBtn=document.getElementById("prev"),nextBtn=document.getElementById("next");
+  let current=0,autoSlide;
+  slides.forEach((_,i)=>{const dot=document.createElement("span");dot.classList.add("dot");if(i===0)dot.classList.add("active");dot.addEventListener("click",()=>{current=i;update();restart();});dotsContainer.appendChild(dot);});
+  const dots=document.querySelectorAll(".dot");
+  function update(){slides.forEach((s,i)=>s.classList.toggle("active",i===current));dots.forEach((d,i)=>d.classList.toggle("active",i===current));}
+  function next(){current=(current+1)%slides.length;update();}
+  function prev(){current=(current-1+slides.length)%slides.length;update();}
+  nextBtn.addEventListener("click",()=>{next();restart();});prevBtn.addEventListener("click",()=>{prev();restart();});
+  function start(){autoSlide=setInterval(next,5000);}function restart(){clearInterval(autoSlide);start();}start();
+  let sX=0;const sliderEl=document.getElementById("slider");
+  sliderEl.addEventListener("touchstart",e=>{sX=e.touches[0].clientX;});
+  sliderEl.addEventListener("touchend",e=>{const eX=e.changedTouches[0].clientX;if(sX-eX>50)next();else if(eX-sX>50)prev();restart();});
+})();
+</script>
+</body>
+</html>

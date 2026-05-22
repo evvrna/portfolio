@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Train Booking System — Afrina's Portfolio</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/project.css" />
+  <style>
+    .project-gallery-slider{height:auto!important;min-height:unset!important;padding-bottom:48px;}
+    #slider{height:auto!important;min-height:unset!important;}
+    .slide{display:none;height:auto!important;min-height:unset!important;transform:translateZ(0);backface-visibility:hidden;}
+    .slide.active{display:block;}
+    .slide img{width:100%;height:auto!important;max-height:none!important;display:block;object-fit:contain;image-rendering:-webkit-optimize-contrast;image-rendering:crisp-edges;filter:none;transform:translateZ(0);backface-visibility:hidden;will-change:transform;border-radius:8px;box-shadow:0 4px 24px rgba(0,0,0,.10);}
+    .dots{position:relative!important;bottom:unset!important;margin-top:16px;text-align:center;}
+    .slider-btn{top:50%!important;transform:translateY(-50%)!important;}
+  </style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-follower" id="cursorFollower"></div>
+<nav class="nav" id="nav">
+  <a href="index.html" class="nav__logo">AS.</a>
+  <ul class="nav__links">
+    <li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li>
+    <li><a href="projects.html" class="active">Projects</a></li><li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+<script>
+  window.addEventListener('scroll',()=>{document.getElementById('nav').classList.toggle('scrolled',window.scrollY>60);});
+  const cursor=document.getElementById('cursor'),follower=document.getElementById('cursorFollower');
+  let mX=0,mY=0,fX=0,fY=0;
+  document.addEventListener('mousemove',e=>{mX=e.clientX;mY=e.clientY;if(cursor){cursor.style.left=mX+'px';cursor.style.top=mY+'px';}});
+  function af(){fX+=(mX-fX)*0.12;fY+=(mY-fY)*0.12;if(follower){follower.style.left=fX+'px';follower.style.top=fY+'px';}requestAnimationFrame(af);}af();
+  document.addEventListener('DOMContentLoaded',()=>{const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');}),{threshold:0.1});document.querySelectorAll('.reveal').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<window.innerHeight){el.classList.add('visible');}else{obs.observe(el);}});});
+</script>
+
+<section class="project-details">
+  <div class="project-hero reveal">
+    <p class="project-details__eyebrow">Web Application · 2025</p>
+    <h1 class="project-details__title">Train Booking System</h1>
+    <p class="project-details__intro">An automated enterprise web application designed to simplify and streamline train ticket bookings, schedule checking, and reservation tracking for passengers and system administrators.</p>
+    <div class="project-details__tech">
+      <span>Java Enterprise (JEE)</span><span>JSP &amp; Servlets</span><span>JavaBeans</span><span>MVC Architecture</span><span>MySQL Database</span><span>CRUD Operations</span>
+    </div>
+  </div>
+
+  <div class="project-gallery-slider">
+    <div class="slider" id="slider">
+      <div class="slide active"><img src="assets/images/train1.jpg" alt="Train Booking - Dashboard"></div>
+      <div class="slide"><img src="assets/images/train2.jpg" alt="Train Booking - Login"></div>
+      <div class="slide"><img src="assets/images/train3.jpg" alt="Train Booking - Booking Form"></div>
+      <div class="slide"><img src="assets/images/train4.jpg" alt="Train Booking - Search Results"></div>
+      <div class="slide"><img src="assets/images/train5.jpg" alt="Train Booking - Seat Selection"></div>
+      <div class="slide"><img src="assets/images/train6.jpg" alt="Train Booking - Confirmation"></div>
+      <div class="slide"><img src="assets/images/train7.jpg" alt="Train Booking - Ticket"></div>
+      <div class="slide"><img src="assets/images/train8.jpg" alt="Train Booking - Multiple Tickets"></div>
+      <div class="slide"><img src="assets/images/train9.jpg" alt="Train Booking - Admin List"></div>
+      <div class="slide"><img src="assets/images/train10.png" alt="Train Booking - Print Ticket"></div>
+      <div class="slide"><img src="assets/images/train11.png" alt="Train Booking - Print Ticket 2"></div>
+      <div class="slide"><img src="assets/images/train12.png" alt="Train Booking - Print Ticket 3"></div>
+      <div class="slide"><img src="assets/images/train13.png" alt="Train Booking - Print Ticket 4"></div>
+    </div>
+    <button class="slider-btn prev" id="prev">&#10094;</button>
+    <button class="slider-btn next" id="next">&#10095;</button>
+    <div class="dots" id="dots"></div>
+  </div>
+
+  <div class="project-content">
+    <div class="project-section">
+      <h2>Project Overview</h2>
+      <p>The Fast &amp; Furious Train Ticket Reservation System is an enterprise-level web platform built to automate and digitalize manual train ticketing services. Developed using the Model-View-Controller (MVC) architecture, the system separates core logic into Servlets (Controller), JSP (View), and JavaBeans (Model) to achieve seamless system maintainability and performance.</p>
+      <p>The system caters to two distinct system roles: Passengers (General Users) and Administrators. Passengers are granted standard access to manage their accounts, book trips, and check schedules, while Administrators hold elevated permissions to manage overall ticket sales, modify booking operational parameters, and ensure database integrity.</p>
+    </div>
+    <div class="project-section">
+      <h2>Key Features</h2>
+      <ul>
+        <li>Role-based login for Admin and User accounts, with secure authentication and separate dashboards for each role.</li>
+        <li>Train search by route, date, class, and passenger type (Adults, Children, OKU) with real-time availability display.</li>
+        <li>Interactive visual seat map grouped by coach and class (First Class, Business, Economy) with live availability status.</li>
+        <li>Multi-passenger booking support with individual ticket generation per seat, including QR codes for boarding verification.</li>
+        <li>Mock payment integration supporting Credit Card and Online Banking options at the checkout stage.</li>
+        <li>PDF ticket printing directly from the browser, and an admin panel with full booking management including search, update, and delete operations.</li>
+      </ul>
+    </div>
+    <div class="project-section">
+      <h2>My Contribution</h2>
+      <p>Involved in structural database design, entity relationship normalization, system documentation, and implementing core user authentication modules alongside dynamic backend CRUD functionalities.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <span class="footer__copy">&copy; 2026 Afrina Saini. All rights reserved.</span>
+  <span class="footer__logo">AS.</span>
+</footer>
+
+<script>
+(function(){
+  const slides=document.querySelectorAll(".slide"),dotsContainer=document.getElementById("dots"),prevBtn=document.getElementById("prev"),nextBtn=document.getElementById("next");
+  let current=0,autoSlide;
+  slides.forEach((_,i)=>{const dot=document.createElement("span");dot.classList.add("dot");if(i===0)dot.classList.add("active");dot.addEventListener("click",()=>{current=i;update();restart();});dotsContainer.appendChild(dot);});
+  const dots=document.querySelectorAll(".dot");
+  function update(){slides.forEach((s,i)=>s.classList.toggle("active",i===current));dots.forEach((d,i)=>d.classList.toggle("active",i===current));}
+  function next(){current=(current+1)%slides.length;update();}
+  function prev(){current=(current-1+slides.length)%slides.length;update();}
+  nextBtn.addEventListener("click",()=>{next();restart();});prevBtn.addEventListener("click",()=>{prev();restart();});
+  function start(){autoSlide=setInterval(next,5000);}function restart(){clearInterval(autoSlide);start();}start();
+  let sX=0;const sliderEl=document.getElementById("slider");
+  sliderEl.addEventListener("touchstart",e=>{sX=e.touches[0].clientX;});
+  sliderEl.addEventListener("touchend",e=>{const eX=e.changedTouches[0].clientX;if(sX-eX>50)next();else if(eX-sX>50)prev();restart();});
+})();
+</script>
+</body>
+</html>

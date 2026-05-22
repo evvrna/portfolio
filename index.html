@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Afrina's Portfolio</title>
+  <meta name="description" content="Creative IT portfolio — UI/UX Design & Full-Stack Development" />
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-follower" id="cursorFollower"></div>
+
+<nav class="nav" id="nav">
+  <a href="index.html" class="nav__logo">AS.</a>
+  <ul class="nav__links">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+</nav>
+
+<script>
+  window.addEventListener('scroll', () => {
+    document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 60);
+  });
+  const cursor = document.getElementById('cursor');
+  const follower = document.getElementById('cursorFollower');
+  let mouseX = 0, mouseY = 0, followerX = 0, followerY = 0;
+  document.addEventListener('mousemove', e => {
+    mouseX = e.clientX; mouseY = e.clientY;
+    if (cursor) { cursor.style.left = mouseX + 'px'; cursor.style.top = mouseY + 'px'; }
+  });
+  function animateFollower() {
+    followerX += (mouseX - followerX) * 0.12;
+    followerY += (mouseY - followerY) * 0.12;
+    if (follower) { follower.style.left = followerX + 'px'; follower.style.top = followerY + 'px'; }
+    requestAnimationFrame(animateFollower);
+  }
+  animateFollower();
+  document.querySelectorAll('a, button, .btn, .project-card').forEach(el => {
+    el.addEventListener('mouseenter', () => { cursor?.classList.add('hover'); follower?.classList.add('hover'); });
+    el.addEventListener('mouseleave', () => { cursor?.classList.remove('hover'); follower?.classList.remove('hover'); });
+  });
+  document.addEventListener('DOMContentLoaded', () => {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight) { el.classList.add('visible'); } else { observer.observe(el); }
+    });
+  });
+</script>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero__content">
+    <span class="hero__eyebrow">Creative IT Portfolio</span>
+    <h1 class="hero__name">Afrina<br><em>Saini</em></h1>
+    <p class="hero__title">IT Student | UI/UX Designer &amp; Full-Stack Developer</p>
+    <p class="hero__desc">
+      IT undergraduate with a passion for building immersive digital experiences — from augmented reality systems to elegant web interfaces.
+    </p>
+    <div class="hero__cta">
+      <a href="projects.html" class="btn btn--filled">View Projects</a>
+      &nbsp;&nbsp;&nbsp;
+      <a href="about.html" class="btn">About Me</a>
+    </div>
+  </div>
+
+  <div class="hero__image-panel">
+    <div class="hero__image-frame">
+      <img src="assets/images/profile.jpg" alt="Afrina Saini" />
+    </div>
+  </div>
+
+  <div class="hero__scroll">
+    <span class="hero__scroll-line"></span>
+    Scroll
+  </div>
+</section>
+
+<!-- ── FEATURED PROJECT STRIP ── -->
+<div class="line--full"></div>
+<section class="section">
+  <div class="section__header reveal">
+    <p class="section__eyebrow">Selected Work</p>
+    <h2>Recent Projects</h2>
+    <span class="line"></span>
+  </div>
+
+  <div class="projects__grid">
+    <article class="project-card project-card--featured reveal reveal-delay-1">
+      <div class="project-card__image">
+        <img src="assets/images/project1.png" alt="AR-Merch Studio" />
+      </div>
+      <div class="project-card__body">
+        <p class="project-card__tag">Featured · 2026</p>
+        <h3 class="project-card__title">AR-Merch Studio</h3>
+        <p class="project-card__desc">
+          A web-based augmented reality system enabling users to visualize merchandise designs in real-world environments through interactive 3D models, powered by AI-assisted design tools.
+        </p>
+        <div class="project-card__tech">
+          <span class="tech-tag">HTML/CSS/JS</span>
+          <span class="tech-tag">Three.js</span>
+          <span class="tech-tag">A-Frame</span>
+          <span class="tech-tag">PHP</span>
+          <span class="tech-tag">MySQL</span>
+        </div>
+        <a href="project-ar-merch.html" class="project-card__link">View Project</a>
+      </div>
+    </article>
+
+    <article class="project-card project-card--side reveal reveal-delay-2">
+      <div class="project-card__image">
+        <img src="assets/images/project2.png" alt="Gaming & Esports Academy Portal" />
+      </div>
+      <div class="project-card__body">
+        <p class="project-card__tag">Web App · 2025</p>
+        <h3 class="project-card__title">Gaming &amp; Esports Academy Portal</h3>
+        <p class="project-card__desc">A web-based LMS that centralizes eSports training, coaching, and skill tracking to solve unstructured learning and lack of organized development for gamers.</p>
+        <div class="project-card__tech">
+          <span class="tech-tag">JavaScript</span>
+          <span class="tech-tag">PHP</span>
+          <span class="tech-tag">MySQL</span>
+        </div>
+        <a href="project-esports.html" class="project-card__link">View Project</a>
+      </div>
+    </article>
+  </div>
+
+  <div style="margin-top: 4rem; text-align: center;">
+    <a href="projects.html" class="btn">View All Projects</a>
+  </div>
+</section>
+
+<footer class="footer">
+  <span class="footer__copy">&copy; 2026 Afrina Saini. All rights reserved.</span>
+  <span class="footer__logo">AS.</span>
+</footer>
+
+</body>
+</html>
